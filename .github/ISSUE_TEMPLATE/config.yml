@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Vulnerabilidad
+    url: https://github.com/montoy4d/dwebs-app/blob/main/SECURITY.md
+    about: No la publiques aquí. Repórtala de forma privada, por correo.
+  - name: Que dwebs no consulte mi dominio
+    url: https://dwebs.montoy4d.com/#visitas
+    about: Se hace con un registro DNS, sin escribir a nadie.
