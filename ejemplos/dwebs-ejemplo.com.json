@@ -1,0 +1,733 @@
+{
+  "dominio": "ejemplo.com",
+  "consultado": "2026-12-28T01:14:38.038708+00:00",
+  "titular": "La protección de Cloudflare tiene un hueco en dev.ejemplo.com",
+  "total": 39,
+  "por_revisar": 9,
+  "sin_dato": 1,
+  "rutas": [
+    {
+      "nombre": "ejemplo.com",
+      "tercero": "Cloudflare",
+      "ip": null,
+      "nota": "IP oculta",
+      "revisar": false
+    },
+    {
+      "nombre": "www.ejemplo.com",
+      "tercero": "Cloudflare",
+      "ip": null,
+      "nota": "IP oculta",
+      "revisar": false
+    },
+    {
+      "nombre": "dev.ejemplo.com",
+      "tercero": null,
+      "ip": "203.0.113.10",
+      "nota": "Fuera del CDN",
+      "revisar": true
+    },
+    {
+      "nombre": "mx.ejemplo.com",
+      "tercero": null,
+      "ip": "198.51.100.25",
+      "nota": "Servidor de correo",
+      "revisar": false
+    },
+    {
+      "nombre": "tienda.ejemplo.com",
+      "tercero": "Cloudflare",
+      "ip": null,
+      "nota": "IP oculta",
+      "revisar": false
+    }
+  ],
+  "rutas_ocultas": 0,
+  "servicios": [
+    {
+      "numero": "01",
+      "nombre": "Registro",
+      "interpretacion": {
+        "conclusion": "El dominio lleva registrado más de 7 años.",
+        "motivo": "Esa fecha no cambia cuando el dominio se vende, así que el dueño de hoy puede ser otro.",
+        "apoyo": [
+          "01.3"
+        ]
+      },
+      "hallazgos": [
+        {
+          "codigo": "01.1",
+          "dato": "Dominio registrado",
+          "valores": [
+            "ejemplo.com"
+          ],
+          "detalles": [],
+          "certeza": "visto",
+          "revisar": false,
+          "fuente": "RDAP"
+        },
+        {
+          "codigo": "01.2",
+          "dato": "Empresa de registro",
+          "valores": [
+            "Registrador Ejemplo S.A."
+          ],
+          "detalles": [],
+          "certeza": "visto",
+          "revisar": false,
+          "fuente": "RDAP"
+        },
+        {
+          "codigo": "01.3",
+          "dato": "Creación",
+          "valores": [
+            "14 de marzo de 2019"
+          ],
+          "detalles": [],
+          "certeza": "visto",
+          "revisar": false,
+          "fuente": "RDAP"
+        },
+        {
+          "codigo": "01.4",
+          "dato": "Vencimiento",
+          "valores": [
+            "14 de marzo de 2028"
+          ],
+          "detalles": [],
+          "certeza": "visto",
+          "revisar": false,
+          "fuente": "RDAP"
+        }
+      ]
+    },
+    {
+      "numero": "02",
+      "nombre": "DNS",
+      "interpretacion": {
+        "conclusion": "Cualquier autoridad puede emitir certificados para este dominio.",
+        "motivo": "Un registro CAA dejaría solo a las que el dueño elija. Sin él, quien logre validar el dominio puede pedir el certificado donde quiera.",
+        "apoyo": [
+          "02.8"
+        ]
+      },
+      "hallazgos": [
+        {
+          "codigo": "02.1",
+          "dato": "Direcciones IPv4",
+          "valores": [
+            "104.16.1.1",
+            "104.16.2.1"
+          ],
+          "detalles": [],
+          "certeza": "visto",
+          "revisar": false,
+          "fuente": "Registro A"
+        },
+        {
+          "codigo": "02.4",
+          "dato": "Servidores de nombres",
+          "valores": [
+            "ada.ns.cloudflare.com.",
+            "bob.ns.cloudflare.com."
+          ],
+          "detalles": [],
+          "certeza": "visto",
+          "revisar": false,
+          "fuente": "Registro NS"
+        },
+        {
+          "codigo": "02.5",
+          "dato": "Servidores de correo",
+          "valores": [
+            "10 mx.ejemplo.com."
+          ],
+          "detalles": [],
+          "certeza": "visto",
+          "revisar": false,
+          "fuente": "Registro MX"
+        },
+        {
+          "codigo": "02.8",
+          "dato": "Certificados permitidos",
+          "valores": [
+            "No hay registro: cualquier autoridad puede emitir"
+          ],
+          "detalles": [],
+          "certeza": "visto",
+          "revisar": true,
+          "fuente": "Registro CAA"
+        }
+      ]
+    },
+    {
+      "numero": "03",
+      "nombre": "Correo",
+      "interpretacion": {
+        "conclusion": "Un tercero podría enviar correo que parezca salir de este dominio.",
+        "motivo": "DMARC solo observa: no pide rechazar los mensajes falsos, así que cada proveedor decide si el correo falso llega o no.",
+        "apoyo": [
+          "03.3"
+        ]
+      },
+      "hallazgos": [
+        {
+          "codigo": "03.1",
+          "dato": "SPF",
+          "valores": [
+            "v=spf1 mx -all"
+          ],
+          "detalles": [],
+          "certeza": "visto",
+          "revisar": false,
+          "fuente": "Registro TXT"
+        },
+        {
+          "codigo": "03.2",
+          "dato": "DKIM",
+          "valores": [
+            "Selector default, RSA de 2048 bits"
+          ],
+          "detalles": [],
+          "certeza": "visto",
+          "revisar": false,
+          "fuente": "Registro TXT en _domainkey"
+        },
+        {
+          "codigo": "03.3",
+          "dato": "DMARC",
+          "valores": [
+            "v=DMARC1; p=none",
+            "Observa, no pide rechazar"
+          ],
+          "detalles": [],
+          "certeza": "visto",
+          "revisar": true,
+          "fuente": "Registro TXT en _dmarc.ejemplo.com"
+        },
+        {
+          "codigo": "03.4",
+          "dato": "Dónde recibe el correo",
+          "valores": [
+            "mx.ejemplo.com"
+          ],
+          "detalles": [],
+          "certeza": "visto",
+          "revisar": false,
+          "fuente": "Registro MX"
+        }
+      ]
+    },
+    {
+      "numero": "04",
+      "nombre": "Red",
+      "interpretacion": {
+        "conclusion": "El servidor de dev.ejemplo.com está en la red de Proveedor Ejemplo S.A., en Ecuador.",
+        "motivo": "Hay 2 servidores propios a la vista. Si llega un ataque desde alguna de estas IP, el contacto de abuso de su ficha es a quien hay que escribir.",
+        "apoyo": [
+          "04.4",
+          "04.5"
+        ]
+      },
+      "hallazgos": [
+        {
+          "codigo": "04.1",
+          "dato": "Red de cada IP",
+          "valores": [
+            "104.16.1.1, AS13335 CLOUDFLARENET",
+            "104.16.2.1, AS13335 CLOUDFLARENET"
+          ],
+          "detalles": [],
+          "certeza": "visto",
+          "revisar": false,
+          "fuente": "Team Cymru"
+        },
+        {
+          "codigo": "04.4",
+          "dato": "Servidor a la vista",
+          "valores": [
+            "203.0.113.10",
+            "dev.ejemplo.com"
+          ],
+          "detalles": [
+            {
+              "dato": "Empresa",
+              "valor": "Proveedor Ejemplo S.A., AS64500",
+              "nota": "Visto. Fuente: RDAP de LACNIC",
+              "tecnico": false
+            },
+            {
+              "dato": "Bloque",
+              "valor": "203.0.113.0/24",
+              "nota": "Asignado el 11 de abril de 2019",
+              "tecnico": true
+            },
+            {
+              "dato": "Nombre inverso",
+              "valor": "vps-10.proveedor.example",
+              "nota": "Visto. Fuente: registro PTR",
+              "tecnico": true
+            },
+            {
+              "dato": "Contacto de abuso",
+              "valor": "abuse@proveedor.example",
+              "nota": "Visto. Fuente: RDAP de LACNIC",
+              "tecnico": true
+            },
+            {
+              "dato": "Ubicación",
+              "valor": "Quito, Ecuador",
+              "nota": "Inferido. Fuente: DB-IP",
+              "tecnico": false
+            }
+          ],
+          "certeza": "visto",
+          "revisar": false,
+          "fuente": "RDAP de LACNIC, DNS, DB-IP",
+          "punto": [
+            -0.22,
+            -78.5
+          ]
+        },
+        {
+          "codigo": "04.5",
+          "dato": "Servidor a la vista",
+          "valores": [
+            "198.51.100.25",
+            "mx.ejemplo.com"
+          ],
+          "detalles": [
+            {
+              "dato": "Empresa",
+              "valor": "Otro Hosting LLC, AS64511",
+              "nota": "Visto. Fuente: RDAP de ARIN",
+              "tecnico": false
+            },
+            {
+              "dato": "Bloque",
+              "valor": "198.51.100.0/24",
+              "nota": "Asignado el 2 de marzo de 2015",
+              "tecnico": true
+            },
+            {
+              "dato": "Nombre inverso",
+              "valor": "mail.otrohosting.example",
+              "nota": "Visto. Fuente: registro PTR",
+              "tecnico": true
+            },
+            {
+              "dato": "Contacto de abuso",
+              "valor": "abuse@otrohosting.example",
+              "nota": "Visto. Fuente: RDAP de ARIN",
+              "tecnico": true
+            },
+            {
+              "dato": "Ubicación",
+              "valor": "Miami, Estados Unidos",
+              "nota": "Inferido. Fuente: DB-IP",
+              "tecnico": false
+            }
+          ],
+          "certeza": "visto",
+          "revisar": false,
+          "fuente": "RDAP de ARIN, DNS, DB-IP",
+          "punto": [
+            25.77,
+            -80.19
+          ]
+        }
+      ]
+    },
+    {
+      "numero": "05",
+      "nombre": "Subdominios",
+      "interpretacion": {
+        "conclusion": "dev.ejemplo.com parece un entorno de pruebas accesible desde internet.",
+        "motivo": "La única pista es el nombre. Si acierta, pregunta quién necesita verlo desde internet: en esos sitios suelen quedar claves de ejemplo y versiones viejas.",
+        "apoyo": [
+          "05.4"
+        ]
+      },
+      "hallazgos": [
+        {
+          "codigo": "05.1",
+          "dato": "Nombres encontrados",
+          "valores": [
+            "4 activos",
+            "2 inactivos"
+          ],
+          "detalles": [],
+          "certeza": "visto",
+          "revisar": false,
+          "fuente": "Certificate Transparency, crt.sh, THC"
+        },
+        {
+          "codigo": "05.2",
+          "dato": "Activos",
+          "valores": [
+            "www.ejemplo.com",
+            "dev.ejemplo.com",
+            "mx.ejemplo.com",
+            "tienda.ejemplo.com"
+          ],
+          "detalles": [],
+          "certeza": "visto",
+          "revisar": false,
+          "fuente": "Certificate Transparency, crt.sh, THC y DNS"
+        },
+        {
+          "codigo": "05.4",
+          "dato": "De pruebas, probable",
+          "valores": [
+            "dev.ejemplo.com"
+          ],
+          "detalles": [],
+          "certeza": "inferido",
+          "revisar": true,
+          "fuente": "Su nombre"
+        },
+        {
+          "codigo": "05.8",
+          "dato": "Inactivos",
+          "valores": [
+            "blog.ejemplo.com, sin dirección pública",
+            "viejo.ejemplo.com, sin dirección pública"
+          ],
+          "detalles": [],
+          "certeza": "visto",
+          "revisar": false,
+          "fuente": "Certificate Transparency, crt.sh, THC y DNS"
+        }
+      ]
+    },
+    {
+      "numero": "06",
+      "nombre": "Cobertura del CDN",
+      "interpretacion": {
+        "conclusion": "La protección de Cloudflare tiene un hueco en dev.ejemplo.com.",
+        "motivo": "Quien encuentre ese nombre le habla directo al servidor y Cloudflare ni se entera. Falta saber si el sitio principal vive en la misma máquina: desde fuera no se ve.",
+        "apoyo": [
+          "06.1",
+          "06.2"
+        ]
+      },
+      "hallazgos": [
+        {
+          "codigo": "06.1",
+          "dato": "Detrás de un CDN",
+          "valores": [
+            "ejemplo.com, Cloudflare",
+            "www.ejemplo.com, Cloudflare",
+            "tienda.ejemplo.com, Cloudflare"
+          ],
+          "detalles": [],
+          "certeza": "visto",
+          "revisar": false,
+          "fuente": "Rangos publicados y CNAME"
+        },
+        {
+          "codigo": "06.2",
+          "dato": "Fuera del CDN",
+          "valores": [
+            "dev.ejemplo.com en 203.0.113.10"
+          ],
+          "detalles": [],
+          "certeza": "visto",
+          "revisar": true,
+          "fuente": "Rangos publicados y CNAME"
+        },
+        {
+          "codigo": "06.3",
+          "dato": "Correo, fuera del CDN",
+          "valores": [
+            "mx.ejemplo.com en 198.51.100.25"
+          ],
+          "detalles": [],
+          "certeza": "visto",
+          "revisar": false,
+          "fuente": "Rangos publicados y CNAME. Es normal en un servidor de correo"
+        }
+      ]
+    },
+    {
+      "numero": "07",
+      "nombre": "Puertos conocidos",
+      "interpretacion": {
+        "conclusion": "Puede haber una base de datos expuesta a internet.",
+        "motivo": "El 3306 es el puerto de siempre de MySQL o MariaDB y casi nunca hay razón para que lo vea internet. Shodan lo encontró abierto, pero no cuenta si pide contraseña ni si hoy sigue igual.",
+        "apoyo": [
+          "07.1"
+        ]
+      },
+      "hallazgos": [
+        {
+          "codigo": "07.1",
+          "dato": "Puertos abiertos",
+          "valores": [
+            "203.0.113.10 (dev.ejemplo.com), 22 SSH, 80 HTTP, 443 HTTPS, 3306 MySQL",
+            "198.51.100.25 (mx.ejemplo.com), 25 SMTP, 993 IMAPS"
+          ],
+          "detalles": [],
+          "certeza": "visto",
+          "revisar": true,
+          "fuente": "Shodan InternetDB, puede tener una semana"
+        }
+      ]
+    },
+    {
+      "numero": "08",
+      "nombre": "Alojamiento",
+      "interpretacion": {
+        "conclusion": "dev.ejemplo.com probablemente está en un servidor propio.",
+        "motivo": "No tiene pinta de hosting compartido. Si es así, actualizar el sistema le toca a quien lleva el sitio. Mira qué puertos dejó abiertos.",
+        "apoyo": [
+          "08.2",
+          "08.3"
+        ]
+      },
+      "hallazgos": [
+        {
+          "codigo": "08.1",
+          "dato": "Alojamiento del sitio",
+          "valores": [
+            "Oculto detrás de Cloudflare"
+          ],
+          "detalles": [],
+          "certeza": "sin dato",
+          "revisar": false,
+          "fuente": "Rangos y CNAME"
+        },
+        {
+          "codigo": "08.2",
+          "dato": "Tipo de servidor",
+          "valores": [
+            "dev.ejemplo.com, VPS o dedicado, probable"
+          ],
+          "detalles": [],
+          "certeza": "inferido",
+          "revisar": false,
+          "fuente": "DNS inverso, red y puertos"
+        },
+        {
+          "codigo": "08.3",
+          "dato": "Indicios",
+          "valores": [
+            "dev.ejemplo.com, su DNS inverso es vps-10.proveedor.example",
+            "dev.ejemplo.com, tiene SSH en el puerto 22"
+          ],
+          "detalles": [],
+          "certeza": "visto",
+          "revisar": false,
+          "fuente": "Shodan, Team Cymru y PTR"
+        }
+      ]
+    },
+    {
+      "numero": "09",
+      "nombre": "TLS",
+      "interpretacion": null,
+      "hallazgos": [
+        {
+          "codigo": "09.1",
+          "dato": "Vence",
+          "valores": [
+            "2027-02-20, quedan 54 días"
+          ],
+          "detalles": [],
+          "certeza": "visto",
+          "revisar": false,
+          "fuente": "Certificado"
+        },
+        {
+          "codigo": "09.3",
+          "dato": "Validez",
+          "valores": [
+            "El navegador lo acepta"
+          ],
+          "detalles": [],
+          "certeza": "visto",
+          "revisar": false,
+          "fuente": "Conexión al 443"
+        },
+        {
+          "codigo": "09.4",
+          "dato": "Nombres que cubre",
+          "valores": [
+            "ejemplo.com",
+            "*.ejemplo.com"
+          ],
+          "detalles": [],
+          "certeza": "visto",
+          "revisar": false,
+          "fuente": "Certificado"
+        },
+        {
+          "codigo": "09.5",
+          "dato": "Versiones",
+          "valores": [
+            "TLS 1.2, TLS 1.3"
+          ],
+          "detalles": [],
+          "certeza": "visto",
+          "revisar": false,
+          "fuente": "Conexión al 443"
+        }
+      ]
+    },
+    {
+      "numero": "10",
+      "nombre": "Cabeceras",
+      "interpretacion": {
+        "conclusion": "El sitio obliga a usar HTTPS, pero no limita qué código ejecuta la página.",
+        "motivo": "Falta CSP. Si un día alguien logra meter código en la página, el navegador lo ejecutará sin hacer preguntas. dwebs no ha visto que eso esté pasando.",
+        "apoyo": [
+          "10.2",
+          "10.3"
+        ]
+      },
+      "hallazgos": [
+        {
+          "codigo": "10.1",
+          "dato": "Página leída",
+          "valores": [
+            "https://ejemplo.com/, código 200"
+          ],
+          "detalles": [],
+          "certeza": "visto",
+          "revisar": false,
+          "fuente": "Respuesta HTTP"
+        },
+        {
+          "codigo": "10.2",
+          "dato": "HSTS",
+          "valores": [
+            "max-age=31536000"
+          ],
+          "detalles": [],
+          "certeza": "visto",
+          "revisar": false,
+          "fuente": "Respuesta HTTP"
+        },
+        {
+          "codigo": "10.3",
+          "dato": "CSP",
+          "valores": [
+            "No la envía",
+            "Limita qué código puede ejecutar la página"
+          ],
+          "detalles": [],
+          "certeza": "visto",
+          "revisar": true,
+          "fuente": "Respuesta HTTP"
+        },
+        {
+          "codigo": "10.4",
+          "dato": "Marcos",
+          "valores": [
+            "No la envía",
+            "Impide mostrar el sitio dentro de otro"
+          ],
+          "detalles": [],
+          "certeza": "visto",
+          "revisar": true,
+          "fuente": "Respuesta HTTP"
+        }
+      ]
+    },
+    {
+      "numero": "11",
+      "nombre": "Tecnologías",
+      "interpretacion": {
+        "conclusion": "El sitio usa WordPress, así que importa qué complementos tiene y si están al día.",
+        "motivo": "En los gestores de contenidos, los fallos suelen entrar por los complementos y los temas. La versión que se ve puede estar cambiada a propósito.",
+        "apoyo": [
+          "11.1"
+        ]
+      },
+      "hallazgos": [
+        {
+          "codigo": "11.1",
+          "dato": "Gestor de contenidos",
+          "valores": [
+            "WordPress"
+          ],
+          "detalles": [],
+          "certeza": "visto",
+          "revisar": false,
+          "fuente": "Portada en un navegador aislado. Pistas: etiqueta meta generator"
+        },
+        {
+          "codigo": "11.9",
+          "dato": "Alojamiento y CDN",
+          "valores": [
+            "Cloudflare"
+          ],
+          "detalles": [],
+          "certeza": "visto",
+          "revisar": false,
+          "fuente": "Portada en un navegador aislado. Pistas: cabecera server"
+        }
+      ]
+    },
+    {
+      "numero": "12",
+      "nombre": "Archivos declarados",
+      "interpretacion": {
+        "conclusion": "robots.txt da a conocer una ruta que parece privada.",
+        "motivo": "El archivo pide a los buscadores que no entren en /panel/ y, de paso, le cuenta a todo el mundo que existe. dwebs no la abre.",
+        "apoyo": [
+          "12.1"
+        ]
+      },
+      "hallazgos": [
+        {
+          "codigo": "12.1",
+          "dato": "robots.txt",
+          "valores": [
+            "Pide no indexar /panel/"
+          ],
+          "detalles": [],
+          "certeza": "visto",
+          "revisar": true,
+          "fuente": "robots.txt"
+        },
+        {
+          "codigo": "12.2",
+          "dato": "security.txt",
+          "valores": [
+            "No existe"
+          ],
+          "detalles": [],
+          "certeza": "visto",
+          "revisar": true,
+          "fuente": "security.txt"
+        }
+      ]
+    },
+    {
+      "numero": "13",
+      "nombre": "WAF",
+      "interpretacion": {
+        "conclusion": "Hay un filtro delante del sitio: Cloudflare.",
+        "motivo": "Dejó sus rastros en la respuesta. Qué reglas tiene puestas y si frenaría un ataque de verdad no se ve en una visita normal.",
+        "apoyo": [
+          "13.1"
+        ]
+      },
+      "hallazgos": [
+        {
+          "codigo": "13.1",
+          "dato": "Filtro",
+          "valores": [
+            "Cloudflare"
+          ],
+          "detalles": [],
+          "certeza": "visto",
+          "revisar": false,
+          "fuente": "cabecera cf-ray, cabecera server"
+        }
+      ]
+    }
+  ],
+  "generado_por": "dwebs"
+}
