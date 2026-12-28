@@ -7,6 +7,13 @@
 
 <br>
 
+<a href="https://montoy4d.com">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/firma-oscuro.png">
+    <img src="assets/firma-claro.png" alt="by montoy4d" width="150">
+  </picture>
+</a>
+
 ### Lo que cualquiera puede ver de tu dominio, en una sola consulta.
 
 ![Servicios](https://img.shields.io/badge/servicios-13-1a1a1e?style=flat-square)
