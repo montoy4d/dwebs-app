@@ -1,0 +1,23 @@
+name: Idea
+description: Un servicio, una fuente o una mejora para dwebs
+title: "[Idea] "
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problema
+    attributes:
+      label: ¿Qué necesitas resolver?
+      description: Cuenta la situación, por ejemplo qué revisas a mano hoy.
+    validations:
+      required: true
+  - type: textarea
+    id: propuesta
+    attributes:
+      label: ¿Cómo te gustaría que funcionara?
+    validations:
+      required: true
+  - type: input
+    id: fuente
+    attributes:
+      label: Fuente o herramienta de referencia
+      placeholder: https://

@@ -1,0 +1,52 @@
+name: Error
+description: Algo de dwebs no funciona o muestra un dato equivocado
+title: "[Error] "
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Este issue es público. No incluyas dominios ajenos, IP ni datos de otras personas. Si es una vulnerabilidad, sigue SECURITY.md.
+  - type: dropdown
+    id: donde
+    attributes:
+      label: ¿Dónde ocurre?
+      options:
+        - 01 Registro
+        - 02 DNS
+        - 03 Correo
+        - 04 Red
+        - 05 Subdominios
+        - 06 Cobertura del CDN
+        - 07 Puertos conocidos
+        - 08 Alojamiento
+        - 09 TLS
+        - 10 Cabeceras
+        - 11 Tecnologías
+        - 12 Archivos declarados
+        - 13 WAF
+        - Informe
+        - Cuenta
+        - Otra parte del sitio
+    validations:
+      required: true
+  - type: textarea
+    id: que
+    attributes:
+      label: ¿Qué pasó y qué esperabas?
+      description: Si el hallazgo tiene un código, como 06.2, inclúyelo.
+    validations:
+      required: true
+  - type: textarea
+    id: pasos
+    attributes:
+      label: Pasos para repetirlo
+      placeholder: |
+        1. Entro en dwebs.montoy4d.com
+        2. ...
+    validations:
+      required: true
+  - type: input
+    id: navegador
+    attributes:
+      label: Navegador y dispositivo
+      placeholder: Firefox en Linux
