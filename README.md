@@ -10,7 +10,7 @@
 <a href="https://montoy4d.com">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/firma-oscuro.png">
-    <img src="assets/firma-claro.png" alt="by montoy4d" width="150">
+    <img src="assets/firma-claro.png" alt="by montoy4d" width="116">
   </picture>
 </a>
 
